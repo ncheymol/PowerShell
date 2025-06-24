@@ -392,19 +392,23 @@ function Process-ANC
         $tagfile = "C:\temp\MS-Intune-Connector-Monitoring\$($connectorANC.displayName)_failed_$(get-date -Format yyyMMdd).txt"
         if ($($connectorANC.healthCheckStatus) -ne "passed" -and $($connectorANC.healthCheckStatus) -ne "running" -and $($connectorANC.healthCheckStatus) -ne "pending" -and $($connectorANC.healthCheckStatus) -ne "informational") 
             {
+            Test-Path $tagfile
             if (!(Test-Path $tagfile)) 
                 {
                 Send-OutlookMail -To $MailToANC -Cc $MailCcANC -Subject "Alerte ANC : $($connectorANC.displayName)" -Body $msg
                 }
-            $msg | Out-File -FilePath $tagfile
+            $msg | Out-File -FilePath $tagfile -Append
             }
-        else 
+        elseif (Test-Path $tagfile)
             {
-            Remove-TagFiles -TagFiles @($tagfile)
+            Remove-TagFiles -TagFiles @($tagfile) -Verbose
+            Send-OutlookMail -To $MailToANC -Cc $MailCcANC -Subject "Alerte ANC : $($connectorANC.displayName)" -Body "issue solved, ANC is now healthy`n$msg"
+
             }
         }
     }
 
+ 
 function Process-W365Provisioning 
     {
     param (
