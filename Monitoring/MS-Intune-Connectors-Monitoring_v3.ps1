@@ -12,7 +12,7 @@
     Author: Nicolas CHEYMOL
     Website : https://github.com/ncheymol
     Created: 01/11/2024
-    Updated: 06/06/2024
+    Updated: 06/06/2025
 
 .HISTORY 
     1.0 - Script created
